@@ -2369,3 +2369,10 @@ Dependabot's five open updates (#67, #68, #76, #79, #80) in one change, checked 
 - The new tool and `key`'s new field add 1,007 bytes to `act` and `full`: `tools/list` measures 7,103 bytes for `observe`, 25,599 for `act` and 28,997 for `full`, against 7,103, 24,592 and 27,990 before. The `act` list had 8 bytes to spare.
 - The new text was cut first: no description on the arguments' type, one sentence for `hold_ms` and three for the tool. Most of the rest is the tool's fixed cost, its name, title, annotations and schema. The other descriptions were trimmed on 2026-10-13, and what is left was kept because eval runs tied it to agent behaviour.
 - So the ceilings go up, to 25,700 for `act` and 29,100 for `full`, about 100 bytes above the new sizes, as the last ones were set. `observe` lists neither and stays at 7,125.
+
+## 2026-11-18: the Nix flake
+
+- `flake.nix` builds the package with `rustPlatform.buildRustPackage` from nixos-unstable, the only NixOS channel with Rust 1.99: nixpkgs at `af9d1e29dc70` (2026-11-11) has rustc 1.99.1. `flake.lock` pins that revision, the newest at least 7 days old when chosen. A flake that takes this one as an input can make `nixpkgs` follow its own unstable nixpkgs.
+- Cargo builds the crate from the repository's `Cargo.lock`, vendored by `cargoLock.lockFile`, so Nix needs no hash for the dependencies. The source is only what the build reads: the manifests, `src`, the harness (a workspace member, without which cargo can't load the workspace), the skill and the Noctalia plugin.
+- The check phase is off. The unit tests read files root owns, run programs from `/usr/bin` and start a fake niri, none of which the build sandbox has; `make test` runs them.
+- The package holds the skill and the plugin under `share/niri-computer-use`, the layout the install script gives `~/.local/share/niri-computer-use`. It brings no `grim`, `loginctl` or `notify-send`: the server looks for them on the client's `PATH` and in the desktop path, as it does for every other build.
