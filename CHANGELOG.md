@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+### Added
+
+- `key` takes `hold_ms`: each combination is held down that long before it is let go, at most 10 seconds per call in all, as for walking in a game or a key the app repeats while held. Focus moving or the layout changing lets the key go at once (`interrupted`, with how long it was held in `detail`); a denied app or a locked screen lets it go and fails the call.
+- `pointer_move_relative` moves the pointer by `dx`, `dy` logical pixels from wherever it is, with no screenshot. niri sends it to the app as relative motion, which an app that locked the pointer, such as a game's camera, reads and `pointer_move` doesn't send.
+
 ## 0.2.0 - 2026-11-26
 
 ### Added

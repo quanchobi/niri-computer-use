@@ -27,7 +27,8 @@ The server offers up to 22 tools. `shell_panel` is listed only when Noctalia is 
 | `click` | yes | clicks a pixel or an element | [Acting](../acting/#click) |
 | `drag` | yes | drags from one point to another | [Acting](../acting/#drag) |
 | `scroll` | yes | turns the wheel at a pixel | [Acting](../acting/#scroll) |
-| `key` | yes | presses up to 16 key combinations | [Keyboard](../keyboard/#key) |
+| `pointer_move_relative` | yes | moves the pointer by a distance, as relative motion | [Acting](../acting/#pointer_move_relative) |
+| `key` | yes | presses up to 16 key combinations, optionally holding each down | [Keyboard](../keyboard/#key) |
 | `type_text` | yes | types up to 1000 characters, optionally pressing Enter, or pastes up to 1 MiB through the clipboard and restores it | [Keyboard](../keyboard/#type_text) |
 | `activate_element` | yes | does an accessible element's own action, such as pressing a button | [Elements](../elements/#activate_element) |
 | `set_element_text` | yes | replaces an editable field's text through the accessibility bus | [Elements](../elements/#set_element_text) |
